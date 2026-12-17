@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" class="" data-static="1"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenjie Zhao homepage</title>
+<meta name="claude:search" content="A personal academic homepage for a civil engineering Ph.D. student working on autonomous vehicle safety. It has a sidebar profile, a short bio, research interests, news, publications, projects, experience, service and teaching. The look is a clean white github.io style academic site with a deep red accent and project pictures. Dashed boxes mark content still to add, and an edit mode lets the owner change text, links and photo, then export the page as HTML.">
+<meta name="description" content="Wenjie Zhao, Ph.D. student in Civil Engineering at the University of Georgia. Autonomous vehicle safety, risk fields, traffic crash understanding and AV behavior modeling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141416);--ink:light-dark(#16181d,#ececec);--mute:light-dark(#5b6068,#a3a7ad);
+--line:light-dark(#e3e3df,#2c2d31);--plane:light-dark(#f2f2ef,#1c1d20);--acc:light-dark(#ba0c2f,#ff5a6e);
+--accbg:light-dark(#fbeef0,#2a1a1d);--grass:light-dark(#e6e9e2,#1e2022);--road:light-dark(#3b3e44,#2b2d32);--mark:light-dark(#f4f4f0,#c9c9c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{line-height:1.1;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+
+/* preview banner */
+.pv{background:var(--accbg);color:var(--ink);font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pv b{color:var(--acc)}
+
+/* top nav */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:58px}
+.brand{font-weight:700;font-size:18px;color:var(--ink);flex:none}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{color:var(--mute);font-size:15px;padding:10px 10px;border-radius:6px;white-space:nowrap}
+nav a:hover{color:var(--acc);text-decoration:none;background:var(--plane)}
+
+/* layout */
+.grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,4vw,64px);padding-block:40px 64px}
+aside{align-self:start}
+@media(min-width:901px){aside{position:sticky;top:84px}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);padding-top:28px}
+ aside{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;align-items:start}
+ aside .photo{grid-row:span 4;width:120px}}
+.photo{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--plane);border:2px dashed var(--acc);position:relative;margin-bottom:18px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo span{position:absolute;inset:auto 0 18%;text-align:center;font-size:13px;color:var(--acc);font-weight:600}
+aside h1{font-size:30px;font-weight:700;margin-bottom:6px}
+.zh{font-family:"Source Serif 4",serif;color:var(--mute);font-weight:400;font-size:18px;margin-left:6px}
+.role{color:var(--mute);margin:0 0 14px;font-size:15.5px;line-height:1.45}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.links a,.links .todo{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px}
+.links svg{width:18px;height:18px;flex:none;fill:currentColor}
+.cvbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;margin-top:14px;border-radius:8px;background:var(--acc);color:#fff;font-weight:600}
+.cvbtn:hover{text-decoration:none;filter:brightness(1.08)}
+.cvbtn+.todo{display:inline-block;margin:14px 0 0 8px}
+
+/* placeholder marker */
+.todo{color:var(--acc);border:1px dashed var(--acc);background:var(--accbg);border-radius:6px;padding:2px 8px;font-size:13.5px;font-weight:500}
+.links .todo{padding:4px 10px;font-size:14px}
+.pv-off .todo,.pv-off .pv{display:none}.pv-off .photo{border-style:solid;border-color:var(--line)}
+
+/* sections */
+section{padding-block:8px 36px}
+section+section{border-top:1px solid var(--line);padding-top:36px}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:700;margin-bottom:18px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .todo{font-size:13px}
+h2 .upd{font-size:15px;font-weight:500;color:var(--mute)}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 14px;max-width:70ch}
+.lead{font-size:18px;line-height:1.6}
+
+.about{max-width:760px}
+figure{margin:0}
+figure svg{width:100%;height:auto;border-radius:10px}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.45}
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.interests li{background:var(--plane);border-radius:999px;padding:6px 14px;font-size:14.5px}
+
+/* news */
+.news{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.news li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px}
+.news time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:15px}
+.news .todo{font-size:12.5px;padding:0 6px;margin-left:4px}
+@media(max-width:520px){.news li{grid-template-columns:minmax(0,1fr);gap:0}}
+
+/* pubs */
+.pubgrp{font-size:15px;font-weight:600;color:var(--mute);margin:22px 0 10px}
+.pubgrp:first-of-type{margin-top:0}
+.pubs{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.pub{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:start}
+.venue{display:inline-block;text-align:center;font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:4px;padding:4px 6px;line-height:1.25}
+.venue.rev{background:var(--plane);color:var(--mute)}
+.pt{font-weight:600;font-size:16.5px;line-height:1.35;display:block}
+.pa{color:var(--mute);font-size:15px;line-height:1.45;margin-top:3px}
+.pa b{color:var(--ink);font-weight:600}
+.pv2{font-family:"Source Serif 4",serif;font-style:italic;font-size:15.5px;margin-top:2px}
+.pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pl a,.pl .todo{font-size:13px;border:1px solid var(--line);border-radius:5px;padding:3px 9px;color:var(--ink)}
+.pl .todo{color:var(--acc);border:1px dashed var(--acc)}
+.pl a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+.note{font-size:13.5px;color:var(--acc);font-weight:600}
+@media(max-width:560px){.pub{grid-template-columns:minmax(0,1fr);gap:6px}.venue{justify-self:start}}
+
+/* projects */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.thumb{aspect-ratio:16/9;background:var(--plane);display:grid;place-items:center;border-bottom:1px solid var(--line);position:relative}
+.thumb svg{width:100%;height:100%}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.fit img{object-fit:contain}
+.thumb .todo{position:absolute;right:8px;bottom:8px}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.when{font-size:13.5px;color:var(--mute)}
+.cb p{font-size:15px;margin:0;line-height:1.5}
+.key{font-weight:700;color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:12.5px;background:var(--plane);border-radius:4px;padding:2px 8px;color:var(--mute)}
+
+/* timeline */
+.tl{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px}
+.tl .d{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.tl ul{margin:6px 0 0;padding-left:18px;font-size:15.5px}
+.tl ul li{display:list-item;margin-bottom:4px}
+.org{color:var(--mute);font-size:15px}
+@media(max-width:560px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+.plain{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.plain li span{display:block;color:var(--mute);font-size:15px}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:14.5px}
+
+/* editor (stripped on export) */
+.ebar{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 32px)}
+.ebar button,.epn button{font:600 15px/1 "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ebar button:hover,.epn button:hover{border-color:var(--acc);color:var(--acc)}
+.ebar .pri,.epn .pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.ebar .pri:hover,.epn .pri:hover{color:#fff;filter:brightness(1.08)}
+.etools{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 8px 30px rgb(0 0 0/.14);max-width:min(760px,calc(100vw - 32px))}
+.etools[hidden]{display:none}
+.etools label{display:flex;align-items:center;gap:6px;font-size:14.5px;min-height:44px;padding:0 6px}
+.etools input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.eurl{display:flex;gap:6px;flex:1 1 280px}
+.eurl input,.epn input[type=url],.epn input[type=email],.epn input[type=text]{flex:1;font:16px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.estat{font-size:13.5px;color:var(--mute);flex-basis:100%;text-align:right}
+.editing [contenteditable=true]{outline:1px dashed color-mix(in srgb,var(--acc) 35%,transparent);outline-offset:6px;border-radius:2px}
+.editing [contenteditable=true]:focus{outline:2px solid var(--acc)}
+.editing [contenteditable=true] :is(p,li,h2,h3,span,time,div,article):hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.editing .it{position:relative}
+.ec{position:absolute;top:-12px;right:-6px;display:none;gap:4px;z-index:3}
+.editing .it:hover>.ec,.editing .it:focus-within>.ec{display:flex}
+.ec button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px/1 system-ui;cursor:pointer;padding:0}
+.ec button:hover{border-color:var(--acc);color:var(--acc)}
+.eold{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:21;max-width:min(520px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--acc);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14.5px;box-shadow:0 8px 30px rgb(0 0 0/.14)}
+.eold[hidden]{display:none}
+.eold button{font:600 14px/1 "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.epn{position:fixed;inset:0;z-index:30;background:rgb(0 0 0/.4);display:grid;place-items:center;padding:16px}
+.epn[hidden]{display:none}
+.epn>div{background:var(--bg);color:var(--ink);border-radius:14px;padding:22px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;gap:12px}
+.epn h3{font-size:20px}
+.epn label{display:grid;gap:4px;font-size:14.5px;color:var(--mute)}
+.epn .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.epn textarea{width:100%;min-height:180px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--plane);color:var(--ink)}
+.epn p{font-size:15px;margin:0}
+
+footer{background:var(--plane);border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+
+
+<header><div class="wrap">
+  <a class="brand" href="#about">Wenjie Zhao</a>
+  <nav class="scroll" aria-label="Sections"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#projects">Research projects</a><a href="#experience">Education</a><a href="#s-presentations">Presentations</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<div class="wrap grid">
+  <aside>
+    <div class="photo" id="photo"><img src="images/profile.jpg" alt="Portrait of Wenjie Zhao"></div>
+    <h1>Wenjie Zhao</h1>
+    <p class="role">Ph.D. Student, Civil Engineering<br>College of Engineering, University of Georgia</p>
+    <ul class="links" id="links"><li><a href="mailto:Wenjie.Zhao1@uga.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 10V9.8l-8 5-8-5V17z"></path></svg>Wenjie.Zhao1@uga.edu</a></li><li><a href="https://scholar.google.com/citations?user=xZ88GpAAAAAJ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v3.6L12 21l7-4.2v-3.6L12 17z"></path></svg>Google Scholar</a></li><li><a href="https://github.com/wjoooo-oo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"></path></svg>GitHub</a></li><li><a href="https://www.linkedin.com/in/wen-jie-zhao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2 9h4v12H2zm7 0h4v1.7c.6-1 1.9-2 3.9-2 4.1 0 4.1 2.8 4.1 6V21h-4v-5.5c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3V21H9z"></path></svg>LinkedIn</a></li></ul>
+    <a class="cvbtn" id="cvbtn" href="files/Wenjie_Zhao_CV.pdf">Download CV</a>
+  </aside>
+
+  <main>
+    <section id="about">
+      <div class="about">
+        <div>
+          <h2>About</h2>
+          <p class="lead">I am a Ph.D. student in Civil Engineering at the University of Georgia. My research focuses on how autonomous vehicles interact with other road users, intersections, and surrounding infrastructure, with the goal of improving transportation safety. I'm a research assistant in <a href="https://camis-uga.github.io/lab/">CAMIs Lab</a>.</p>
+          <p>I have a background in applied mathematics and systems science from Beijing Jiaotong University. Initially, my work focused on optimization in transportation systems; I later began working with real-world traffic data and autonomous driving.</p>
+          <p>Currently, my research focuses on developing practical tools for traffic safety, including autonomous-vehicle safety, intelligent infrastructure, and risk-aware driving systems.</p>
+          <h3 style="margin:22px 0 10px">Research interests</h3>
+          <ul class="interests">
+            <li class="">Autonomous vehicle safety</li><li class="">Risk fields and motion planning</li><li class="">Prediction uncertainty</li><li class="">Traffic crash understanding from video</li><li class="">AV behavior modeling and simulation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <h2>News <span class="upd">(last updated: Dec 16 2026)</span></h2>
+      <ul class="news" id="news-list"><li class=""><time>Dec 2026</time><span>Paper accepted at WACV 2027: <a href="https://arxiv.org/pdf/2611.33621">Sample-and-Verify</a> Planning (UrbanState workshop).</span></li><li class=""><time>Nov 2026</time><span>Our new paper on arXiv: <b><a href="https://arxiv.org/pdf/2609.28366">AnchorReasoning</a>: A Visual Grounding and Causal Reasoning Dataset in Long-Tail Autonomous Driving Scenarios.</b></span></li><li class=""><time>Jul 2026</time><span>Paper on wireless charging facilities and electric bus operations published in <a href="https://www.sciencedirect.com/science/article/pii/S0360544226011758">Energy</a>.</span></li><li class=""><time>Jun 2026</time><span>Co-organized the IEEE ITSS ET3 Automated Vehicle <a href="https://ieee-et3-challenge.com/">Trajectory Modeling Challenge</a>.</span></li><li class=""><time>Jun 2026</time><span>Our ASCE Smart Infrastructure white paper was accepted by Civil Engineering magazine.</span></li><li class=""><time>Mar 2026</time><span>Our team placed top 3 of 106 in the ACCIDENT crash-understanding challenge at the CVPR 2026 AUTOPILOT workshop.</span></li><li class=""><time>Jan 2026</time><span>Poster at the Transportation Research Board Annual Meeting.</span></li><li class=""><time>Jun 2025</time><span>Poster at ASCE Transportation &amp; Development (ICTD 2025).</span></li></ul>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <div id="pubs"><div class="pubgrp">2027</div><ul class="pubs"><li class="pub"><span class="venue ">WACV 2027 Workshop</span><div>
+    <span class="pt">Greedy Decoding Hides Good Plans: Sample-and-Verify Planning for Vision-Language Driving Models</span>
+    <div class="pa">Zhipeng Bao, <b>Wenjie Zhao</b>, Y. Li, Haohua Que, Qianwen Li</div>
+    <div class="pv2">WACV 2027 Workshop on UrbanState. arXiv:2611.33621</div>
+    <div class="pl"><span class="note">Accepted</span><a href="https://arxiv.org/pdf/2611.33621">arXiv</a></div>
+  </div></li></ul><div class="pubgrp">2026</div><ul class="pubs"><li class="pub"><span class="venue ">arXiv</span><div>
+    <span class="pt">AnchorReasoning: A Visual Grounding and Causal Reasoning Dataset in Long-Tail Autonomous Driving Scenarios</span>
+    <div class="pa">Zhipeng Bao, <b>Wenjie Zhao</b>, Tianle Zhu, Haohua Que, Chence Yang, Geng Yuan, Qianwen Li</div>
+    <div class="pv2">arXiv preprint arXiv:2609.28366, 2026</div>
+    <div class="pl"><a href="https://arxiv.org/pdf/2609.28366">arXiv</a></div>
+  </div></li><li class="pub"><span class="venue ">Energy</span><div>
+    <span class="pt">Joint Optimization of Mixed Wireless Charging Facility Placement and Electric Bus Charging Operations</span>
+    <div class="pa"><b>Wenjie Zhao</b>, Qianwen Li</div>
+    <div class="pv2">Energy, 2026, Article 141070</div>
+    <div class="pl"><a href="https://www.sciencedirect.com/science/article/pii/S0360544226011758">Paper</a></div>
+  </div></li><li class="pub"><span class="venue ">JICV</span><div>
+    <span class="pt">Probing Large Language Models for Autonomous Driving Behavior</span>
+    <div class="pa">Zhipeng Bao, <b>Wenjie Zhao</b>, Qianwen Li</div>
+    <div class="pv2">Journal of Intelligent and Connected Vehicles, 2026</div>
+    <div class="pl"><a href="https://www.sciopen.com/article/10.26599/JICV.2026.9210095">Paper</a></div>
+  </div></li><li class="pub"><span class="venue ">CTR</span><div>
+    <span class="pt">Investigating the Car-Following Behavior of Electric Vehicles with One-Pedal Driving</span>
+    <div class="pa">Tianle Zhu, Handong Yao, <b>Wenjie Zhao</b>, Qianwen Li</div>
+    <div class="pv2">Communications in Transportation Research, 6(2), 2026, Article 9640030</div>
+    <div class="pl"><a href="https://www.sciopen.com/article/10.26599/COMMTR.2026.9640030">Paper</a></div>
+  </div></li><li class="pub"><span class="venue ">Civil Eng. Mag.</span><div>
+    <span class="pt">Smart Infrastructure Framework: White Paper from the 1st ASCE Smart Infrastructure Workshop</span>
+    <div class="pa">Qianwen Li, <b>Wenjie Zhao</b>, Marsha D. Anderson Bomar, Chuck Hookham, Xianbiao Hu, Yanfeng Ouyang, Hoofar Shokravi, Haizhong Wang, Teng Wu, Xiong Yu, Xiaopeng Li</div>
+    <div class="pv2">Civil Engineering (ASCE magazine), accepted</div>
+    <div class="pl"><span class="note">Accepted</span></div>
+  </div></li></ul></div>
+    </section>
+
+    <section id="projects">
+      <h2>Research projects</h2>
+      <div class="cards" id="cards"><article class="card">
+  <div class="thumb"><img src="images/riskfield.jpg" alt="Intersection scene with a color-coded risk field around an autonomous vehicle, other cars and a pedestrian, with candidate trajectories" loading="lazy"></div>
+  <div class="cb"><span class="when">Oct 2026 to present</span><h3>Ego-centric risk field for autonomous driving</h3><p>A spatiotemporal risk field built from predicted bird's-eye-view occupancy and motion flow. Decomposed metrics separate collision risk and severity for road users, static obstacles and road boundaries, and the work studies trajectory evaluation under prediction uncertainty.</p>
+  
+  <div class="tags"><span>BEV occupancy</span><span>Risk field</span><span>Planning evaluation</span></div></div></article><article class="card">
+  <div class="thumb"><img src="images/crash.jpg" alt="Traffic camera frame with two cars in a T-bone crash, boxed and labeled" loading="lazy"></div>
+  <div class="cb"><span class="when">Mar 2026 to present</span><h3>CrashAlign: End-to-End Crash Detection and Understanding</h3><p>An end-to-end framework for recognizing crashes in traffic videos, locating when and where they occur, and interpreting what happened and why.</p>
+  
+  <div class="tags"><span>VideoMAE</span><span>VLM</span><span>Tracking</span></div></div></article><article class="card">
+  <div class="thumb fit" style="background:#fff"><img src="images/sumo-route.jpg" alt="Map of a one-mile test route with stop- and yield-controlled intersections and speed limits" loading="lazy"></div>
+  <div class="cb"><span class="when">Aug 2024 to Oct 2026</span><h3>Realistic AV behavior at sign-controlled intersections</h3><p>SUMO driving-behavior models calibrated with Waymo ADS trajectories at stop- and yield-controlled intersections, with maneuver-specific decision models for merging, crossing, turning and all-way stops.</p>
+  
+  <div class="tags"><span>SUMO</span><span>Waymo data</span><span>Gap acceptance</span></div></div></article><article class="card">
+  <div class="thumb fit" style="background:#000"><img src="images/lidar.jpg" alt="LiDAR point cloud of an intersection with tracked vehicles in 3D boxes" loading="lazy"></div>
+  <div class="cb"><span class="when">Mar 2025 to present</span><h3>Intersection Risk Evaluation Based on LiDAR Data</h3><p>From LiDAR-based vehicle detection and tracking, we recover near-crash events and learn where and how risk may occur at intersections.</p>
+  
+  <div class="tags"><span>LiDAR</span><span>Detection and tracking</span><span>Near-crash events</span></div></div></article><article class="card">
+  <div class="thumb fit" style="background:#fff"><img src="images/ev.jpg" alt="Network diagram of two bus routes with wireless charging stations and a wireless charging lane" loading="lazy"></div>
+  <div class="cb"><span class="when">Published in Energy, 2026</span><h3>Mixed wireless charging facility placement and electric bus charging</h3><p>A mixed optimization model jointly plans the placement of wireless charging stations and lanes together with bus charging profiles, with charging rates that vary by facility type, road class and battery state of charge.</p>
+  
+  <div class="tags"><span>Optimization</span><span>Wireless charging</span><span>Electric buses</span></div></div></article></div>
+    </section>
+
+    <section id="experience">
+      <h2>Education</h2>
+      <ul class="tl" id="edu"><li class=""><span class="d">2024 to present</span><div><h3>Ph.D. in Civil Engineering</h3><span class="org">University of Georgia, Athens, GA</span></div></li><li class=""><span class="d">2021 to 2024</span><div><h3>M.S. in Systems Science</h3><span class="org">Beijing Jiaotong University, Beijing, China</span></div></li><li class=""><span class="d">2017 to 2021</span><div><h3>B.S. in Applied Mathematics</h3><span class="org">Beijing Jiaotong University, Beijing, China</span></div></li></ul>
+      <h2 style="margin-top:40px" id="s-presentations">Presentations</h2>
+      <ul class="plain">
+        <li class="">Joint optimization of mixed wireless charging facility placement and electric bus charging operations<span>Transportation Research Board Annual Meeting, 2026</span></li>
+        <li class="">Progression of wireless electrification on coordinated roadways<span>International Conference on Transportation &amp; Development (ICTD 2025)</span></li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>I am happy to catch up!</p>
+      <p id="contact-line">Email: <a href="mailto:Wenjie.Zhao1@uga.edu">Wenjie.Zhao1@uga.edu</a></p>
+      <p style="color:var(--mute)">Department of Civil Engineering, College of Engineering, University of Georgia, Athens, GA</p>
+    </section>
+  </main>
+</div>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Wenjie Zhao</span><span>Last updated <span id="upd">December 2026</span></span></div></footer>
+
+<script id="render">
+{
+/* ============ SITE SETTINGS: edit these ============ */
+const SITE = {
+  preview: true,            // false hides every dashed placeholder
+  photo: "images/profile.jpg",
+  cv: "files/Wenjie_Zhao_CV.pdf",
+  email: "Wenjie.Zhao1@uga.edu",
+  scholar: "https://scholar.google.com/citations?user=xZ88GpAAAAAJ",
+  github: "https://github.com/wjoooo-oo",
+  linkedin: "https://www.linkedin.com/in/wen-jie-zhao",
+  orcid: ""                 // optional
+};
+/* ================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todo = t => `<span class="todo">${esc(t)}</span>`;
+const $ = id => document.getElementById(id);
+
+const STATIC = document.documentElement.dataset.static === "1";
+if (!SITE.preview) document.documentElement.classList.add("pv-off");
+$("yr").textContent = new Date().getFullYear();
+
+const renderPhoto = () => { $("photo").innerHTML = SITE.photo
+  ? `<img src="${esc(SITE.photo)}" alt="Portrait of Wenjie Zhao">`
+  : `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="var(--line)"/><path d="M16 92c4-20 18-30 34-30s30 10 34 30z" fill="var(--line)"/></svg><span>add photo</span>`; };
+
+if (!STATIC) {
+renderPhoto();
+
+/* links */
+const ic = {
+  email:'<path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 10V9.8l-8 5-8-5V17z"/>',
+  scholar:'<path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v3.6L12 21l7-4.2v-3.6L12 17z"/>',
+  github:'<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>',
+  linkedin:'<path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2 9h4v12H2zm7 0h4v1.7c.6-1 1.9-2 3.9-2 4.1 0 4.1 2.8 4.1 6V21h-4v-5.5c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3V21H9z"/>',
+  orcid:'<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8 7.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM7.2 10.5h1.6V17H7.2zm3.3 0h3c2.5 0 3.7 1.7 3.7 3.3 0 1.8-1.4 3.3-3.7 3.3h-3zm1.6 1.4v3.8h1.3c1.6 0 2.2-1.1 2.2-1.9 0-1.1-.7-1.9-2.2-1.9z"/>'
+};
+const L = [["email","Email"],["scholar","Google Scholar"],["github","GitHub"],["linkedin","LinkedIn"],["orcid","ORCID"]];
+const renderLinks = () => {
+$("links").innerHTML = L.map(([k,label]) => {
+  const v = SITE[k], svg = `<svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
+  if (v) return `<li><a href="${esc(k==="email" ? "mailto:"+v : v)}">${svg}${esc(k==="email" ? v : label)}</a></li>`;
+  if (k === "orcid") return "";
+  return `<li><span class="todo">${svg}add ${esc(label)}</span></li>`;
+}).join("");
+const b = $("cvbtn"); b.nextElementSibling?.classList.contains("todo") && b.nextElementSibling.remove();
+if (SITE.cv) b.href = SITE.cv; else { b.href = "#contact"; b.insertAdjacentHTML("afterend", todo("add CV file")); }
+const c = $("contact-line"); if (c) c.innerHTML = SITE.email
+  ? `Email: <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`
+  : `Email: ${todo("add your UGA email")}`;
+};
+renderLinks();
+
+/* news: newest first. month: "" shows a placeholder */
+const NEWS = [
+  ["2026","Dec", 'Paper accepted at WACV 2027: <a href="https://arxiv.org/pdf/2611.33621">Sample-and-Verify</a> Planning (UrbanState workshop).'],
+  ["2026","Nov", 'Our new paper on arXiv: <b><a href="https://arxiv.org/pdf/2609.28366">AnchorReasoning</a>: A Visual Grounding and Causal Reasoning Dataset in Long-Tail Autonomous Driving Scenarios.</b>'],
+  ["2026","Jul", 'Paper on wireless charging facilities and electric bus operations published in <a href="https://www.sciencedirect.com/science/article/pii/S0360544226011758">Energy</a>.'],
+  ["2026","Jun", 'Co-organized the IEEE ITSS ET3 Automated Vehicle <a href="https://ieee-et3-challenge.com/">Trajectory Modeling Challenge</a>.'],
+  ["2026","Jun", "Our ASCE Smart Infrastructure white paper was accepted by Civil Engineering magazine."],
+  ["2026","Mar", "Our team placed top 3 of 106 in the ACCIDENT crash-understanding challenge at the CVPR 2026 AUTOPILOT workshop."],
+  ["2026","Jan", "Poster at the Transportation Research Board Annual Meeting."],
+  ["2025","Jun", "Poster at ASCE Transportation &amp; Development (ICTD 2025)."]
+];
+$("news-list").innerHTML = NEWS.map(([y,m,t]) =>
+  `<li><time>${m ? esc(m)+" "+esc(y) : esc(y)+todo("month")}</time><span>${t}</span></li>`).join("");
+
+/* publications. status: "pub" or "rev". links: {paper, pdf, arxiv, code, doi} as URLs */
+const ME = "Wenjie Zhao";
+/* newest first: under review, then by year. y: year shown in the list */
+const PUBS = [
+  {s:"pub", y:"2027", v:"WACV 2027 Workshop", t:"Greedy Decoding Hides Good Plans: Sample-and-Verify Planning for Vision-Language Driving Models",
+   a:["Zhipeng Bao","Wenjie Zhao","Y. Li","Haohua Que","Qianwen Li"], j:"WACV 2027 Workshop on UrbanState. arXiv:2611.33621", l:{arxiv:"https://arxiv.org/pdf/2611.33621"}, n:"Accepted"},
+  {s:"pub", y:"2026", v:"arXiv", t:"AnchorReasoning: A Visual Grounding and Causal Reasoning Dataset in Long-Tail Autonomous Driving Scenarios",
+   a:["Zhipeng Bao","Wenjie Zhao","Tianle Zhu","Haohua Que","Chence Yang","Geng Yuan","Qianwen Li"], j:"arXiv preprint arXiv:2609.28366, 2026", l:{arxiv:"https://arxiv.org/pdf/2609.28366"}},
+  {s:"pub", y:"2026", v:"Energy", t:"Joint Optimization of Mixed Wireless Charging Facility Placement and Electric Bus Charging Operations",
+   a:["Wenjie Zhao","Qianwen Li"], j:"Energy, 2026, Article 141070", l:{paper:"https://www.sciencedirect.com/science/article/pii/S0360544226011758"}},
+  {s:"pub", y:"2026", v:"JICV", t:"Probing Large Language Models for Autonomous Driving Behavior",
+   a:["Zhipeng Bao","Wenjie Zhao","Qianwen Li"], j:"Journal of Intelligent and Connected Vehicles, 2026", l:{paper:"https://www.sciopen.com/article/10.26599/JICV.2026.9210095"}},
+  {s:"pub", y:"2026", v:"CTR", t:"Investigating the Car-Following Behavior of Electric Vehicles with One-Pedal Driving",
+   a:["Tianle Zhu","Handong Yao","Wenjie Zhao","Qianwen Li"], j:"Communications in Transportation Research, 6(2), 2026, Article 9640030", l:{paper:"https://www.sciopen.com/article/10.26599/COMMTR.2026.9640030"}},
+  {s:"pub", y:"2026", v:"Civil Eng. Mag.", t:"Smart Infrastructure Framework: White Paper from the 1st ASCE Smart Infrastructure Workshop",
+   a:["Qianwen Li","Wenjie Zhao","Marsha D. Anderson Bomar","Chuck Hookham","Xianbiao Hu","Yanfeng Ouyang","Hoofar Shokravi","Haizhong Wang","Teng Wu","Xiong Yu","Xiaopeng Li"], j:"Civil Engineering (ASCE magazine), accepted", l:{}, n:"Accepted", na:true}
+];
+const pubHTML = p => {
+  const LBL = {paper:"Paper", pdf:"PDF", arxiv:"arXiv", code:"Code", doi:"DOI"};
+  const links = Object.keys(LBL).map(k => p.l[k] ? `<a href="${esc(p.l[k])}">${LBL[k]}</a>` : "").join("");
+  return `<li class="pub"><span class="venue ${p.s==="rev"?"rev":""}">${esc(p.v)}</span><div>
+    <span class="pt">${esc(p.t)}</span>
+    <div class="pa">${p.a.length ? p.a.map(x => x===ME ? `<b>${esc(x)}</b>` : esc(x)).join(", ") : todo("add author list")}</div>
+    <div class="pv2">${esc(p.j)}</div>
+    <div class="pl">${p.n ? `<span class="note">${esc(p.n)}</span>` : ""}${links || `<span class="todo">PDF</span><span class="todo">code</span>`}</div>
+  </div></li>`;
+};
+$("pubs").innerHTML =
+  [...new Set(PUBS.map(p => p.y))].map(y =>
+    `<div class="pubgrp">${esc(y)}</div><ul class="pubs">${PUBS.filter(p => p.y === y).map(pubHTML).join("")}</ul>`).join("");
+
+/* projects. art: small inline SVG drawings */
+const ART = {
+  risk:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="var(--road)"/><path d="M0 90H320" stroke="var(--mark)" stroke-dasharray="14 10" stroke-width="2" opacity=".7"/><ellipse cx="190" cy="120" rx="95" ry="30" fill="#ff4d63" opacity=".35"/><ellipse cx="190" cy="120" rx="55" ry="18" fill="#ff4d63" opacity=".45"/><rect x="100" y="110" width="40" height="20" rx="5" fill="#f2f2f0"/><ellipse cx="250" cy="55" rx="30" ry="22" fill="#ffb000" opacity=".5"/><circle cx="250" cy="55" r="6" fill="#ffb000"/></svg>`,
+  sumo:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="var(--grass)"/><rect x="130" width="60" height="180" fill="var(--road)"/><rect y="60" width="320" height="60" fill="var(--road)"/><rect x="120" y="44" width="16" height="16" fill="#ba0c2f" transform="rotate(45 128 52)"/><rect x="150" y="128" width="16" height="26" rx="4" fill="#f2f2f0"/><rect x="60" y="94" width="26" height="16" rx="4" fill="#3d8bff"/><path d="M158 128C158 100 168 92 200 90" fill="none" stroke="#ff4d63" stroke-width="2.4" stroke-dasharray="3 6"/></svg>`
+};
+const PROJ = [
+  {img:"images/riskfield.jpg", alt:"Intersection scene with a color-coded risk field around an autonomous vehicle, other cars and a pedestrian, with candidate trajectories", t:"Ego-centric risk field for autonomous driving", w:"Oct 2026 to present",
+   d:"A spatiotemporal risk field built from predicted bird's-eye-view occupancy and motion flow. Decomposed metrics separate collision risk and severity for road users, static obstacles and road boundaries, and the work studies trajectory evaluation under prediction uncertainty.",
+   k:"", tags:["BEV occupancy","Risk field","Planning evaluation"]},
+  {img:"images/crash.jpg", alt:"Traffic camera frame with two cars in a T-bone crash, boxed and labeled", t:"CrashAlign: End-to-End Crash Detection and Understanding", w:"Mar 2026 to present",
+   d:"An end-to-end framework for recognizing crashes in traffic videos, locating when and where they occur, and interpreting what happened and why.",
+   k:"", tags:["VideoMAE","VLM","Tracking"]},
+  {img:"images/sumo-route.jpg", fit:"#fff", alt:"Map of a one-mile test route with stop- and yield-controlled intersections and speed limits", t:"Realistic AV behavior at sign-controlled intersections", w:"Aug 2024 to Oct 2026",
+   d:"SUMO driving-behavior models calibrated with Waymo ADS trajectories at stop- and yield-controlled intersections, with maneuver-specific decision models for merging, crossing, turning and all-way stops.",
+   k:"", tags:["SUMO","Waymo data","Gap acceptance"]},
+  {img:"images/lidar.jpg", fit:"#000", alt:"LiDAR point cloud of an intersection with tracked vehicles in 3D boxes", t:"Intersection Risk Evaluation Based on LiDAR Data", w:"Mar 2025 to present",
+   d:"From LiDAR-based vehicle detection and tracking, we recover near-crash events and learn where and how risk may occur at intersections.",
+   k:"", tags:["LiDAR","Detection and tracking","Near-crash events"]},
+  {img:"images/ev.jpg", fit:"#fff", alt:"Network diagram of two bus routes with wireless charging stations and a wireless charging lane", t:"Mixed wireless charging facility placement and electric bus charging", w:"Published in Energy, 2026",
+   d:"A mixed optimization model jointly plans the placement of wireless charging stations and lanes together with bus charging profiles, with charging rates that vary by facility type, road class and battery state of charge.",
+   k:"", tags:["Optimization","Wireless charging","Electric buses"]}
+];
+$("cards").innerHTML = PROJ.map(p => `<article class="card">
+  <div class="thumb${p.fit ? " fit" : ""}"${p.fit ? ` style="background:${esc(p.fit)}"` : ""}>${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.alt || "")}" loading="lazy">` : ART[p.art] + todo("swap in a real figure")}</div>
+  <div class="cb"><span class="when">${esc(p.w)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
+  ${p.k ? `<p class="key">${esc(p.k)}</p>` : ""}
+  <div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div></article>`).join("");
+
+/* education */
+const EDU = [
+  ["2024 to present","Ph.D. in Civil Engineering","University of Georgia, Athens, GA"],
+  ["2021 to 2024","M.S. in Systems Science","Beijing Jiaotong University, Beijing, China"],
+  ["2017 to 2021","B.S. in Applied Mathematics","Beijing Jiaotong University, Beijing, China"]
+];
+$("edu").innerHTML = EDU.map(([d,t,o]) => `<li><span class="d">${esc(d)}</span><div><h3>${esc(t)}</h3><span class="org">${esc(o)}</span></div></li>`).join("");
+
+window.WZ = { SITE, renderPhoto, renderLinks, esc };
+} /* end !STATIC */
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+</body></html>
